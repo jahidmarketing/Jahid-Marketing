@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jahid Marketing</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:white;text-align:center}
+header{padding:50px 20px;background:linear-gradient(135deg,#2563eb,#7c3aed)}
+header h1{font-size:42px}
+header p{font-size:18px;margin-top:10px;opacity:.9}
+.btn{display:inline-block;margin-top:20px;background:#25D366;color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px}
+.services{padding:30px 15px;display:grid;grid-template-columns:1fr 1fr;gap:15px;max-width:600px;margin:0 auto}
+.card{background:#1e293b;padding:25px 10px;border-radius:15px}
+.card span{font-size:35px}
+.card h3{margin:10px 0 5px;font-size:18px}
+.card p{font-size:13px;opacity:.8}
+.about{padding:20px;background:#1e293b;margin:20px;border-radius:15px}
+.about h2{margin-bottom:10px}
+footer{padding:20px;opacity:.7;font-size:14px}
+.call{background:#2563eb}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚀 Jahid Marketing</h1>
+<p>Facebook Marketing | Freelancing | Design & Editing</p>
+<p>আপনার ব্যবসাকে অনলাইনে বড় করুন</p>
+<a class="btn" href="https://wa.me/8801909674600">📲 WhatsApp - 01909674600</a>
+</header>
+
+<h2 style="margin-top:25px">✨ আমাদের সার্ভিস ✨</h2>
+
+<div class="services">
+  <div class="card"><span>📘</span><h3>Facebook Marketing</h3><p>Page Boost, Ads, Followers</p></div>
+  <div class="card"><span>💻</span><h3>Freelancing</h3><p>Online কাজ ও সাপোর্ট</p></div>
+  <div class="card"><span>📸</span><h3>Photo Editing</h3><p>HD Photo Retouch</p></div>
+  <div class="card"><span>🎬</span><h3>Video Editing</h3><p>Reels / TikTok / YouTube</p></div>
+  <div class="card"><span>🎨</span><h3>Graphics Design</h3><p>Logo, Banner, Poster</p></div>
+  <div class="card"><span>📲</span><h3>WhatsApp Order</h3><p>সরাসরি মেসেজ করুন</p></div>
+</div>
+
+<div class="about">
+<h2>কেন Jahid Marketing?</h2>
+<p>✅ কম দামে ভালো কাজ<br>✅ দ্রুত ডেলিভারি<br>✅ ১০০% বিশ্বস্ত সার্ভিস</p>
+<br>
+<a class="btn call" href="https://wa.me/8801909674600">এখনই অর্ডার করুন</a>
+</div>
+
+<footer>
+Jahid Marketing © 2026<br>
+WhatsApp: 01909674600<br>
+Madarganj, Pirganj, Rangpur
+</footer>
+
+</body>
+</html>  
