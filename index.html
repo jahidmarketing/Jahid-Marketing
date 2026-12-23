@@ -59,3 +59,27 @@ Madarganj, Pirganj, Rangpur
 
 </body>
 </html>  
+<!-- ORDER FORM -->
+<div style="background:#fff;padding:20px;border-radius:15px;margin:20px;text-align:left">
+<h2 style="text-align:center">📝 অর্ডার করুন</h2>
+<input id="oname" placeholder="আপনার নাম" style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc">
+<select id="oservice" style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc">
+<option>Facebook Marketing</option>
+<option>Photo Editing</option>
+<option>Video Editing</option>
+<option>Freelancing Help</option>
+</select>
+<input id="obudget" placeholder="আপনার বাজেট (যেমন 1000 টাকা)" style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc">
+<textarea id="omsg" placeholder="কি কাজ করাতে চান? লিখুন..." style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc"></textarea>
+<button onclick="sendOrder()" style="width:100%;padding:14px;background:#25D366;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:bold">WhatsApp এ অর্ডার পাঠান</button>
+</div>
+<script>
+function sendOrder(){
+var n=document.getElementById('oname').value;
+var s=document.getElementById('oservice').value;
+var b=document.getElementById('obudget').value;
+var m=document.getElementById('omsg').value;
+var txt="নতুন অর্ডার%0Aনাম: "+n+"%0Aসার্ভিস: "+s+"%0Aবাজেট: "+b+"%0Aকাজ: "+m;
+window.open("https://wa.me/8801909674600?text="+txt,"_blank");
+}
+</script>
