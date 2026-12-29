@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAHID GAME</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#0f0f1a;color:#fff;text-align:center;padding:15px}
+.box{background:#1e1e35;padding:15px;border-radius:15px;margin:12px auto;max-width:420px;display:none}
+#loginScreen{display:block;max-width:420px;margin:20px auto;background:#1e1e35;padding:20px;border-radius:15px}
+button{background:#ffcc00;border:0;padding:12px 18px;border-radius:10px;font-weight:bold;font-size:16px;margin:5px;cursor:pointer}
+input{width:90%;padding:12px;border-radius:10px;border:0;margin:8px 0;font-size:16px;text-align:center}
+h1{color:#ffcc00}
+</style>
+</head>
+<body>
+<h1>🪙 JAHID GAME 💎</h1>
+
+<!-- 1. LOGIN SCREEN - AGE ETA ASHBE -->
+<div id="loginScreen">
+<h2>🔐 আগে Login করো!</h2>
+<p>Login ছাড়া ভিতরে যাইতে পারবা না!</p>
+<input id="email" placeholder="Gmail দাও">
+<input id="pass" type="password" placeholder="Password দাও">
+<br>
+<button onclick="register()">Register - 50 Coin Free!</button>
+<button onclick="login()">Login</button>
+<p id="authMsg"></p>
+</div>
+
+<!-- 2. MAIN SITE - LOGIN ER PORE KHULBE -->
+<div id="mainSite" style="display:none">
+<div class="box" style="display:block">
+<h2>💰 ব্যালেন্স</h2>
+<p>🪙 Coin: <span id="coin">0</span> | 💎 Diamond: <span id="diamond">0</span> | 🏆 Level: <span id="level">1</span></p>
+<p id="userInfo"></p>
+<button onclick="logout()">Logout</button>
+</div>
+
+<!-- KOTHIN GAME 1: MATH -->
+<div class="box" style="display:block">
+<h2>🧮 কঠিন গেম 1: গণিত চ্যালেঞ্জ</h2>
+<p id="mathQ">প্রশ্ন আসতেছে...</p>
+<input id="mathAns" type="number" placeholder="উত্তর লিখো">
+<button onclick="checkMath()">উত্তর দাও</button>
+<button onclick="newMath()">নতুন প্রশ্ন</button>
+<p id="mathMsg"></p>
+</div>
+
+<!-- KOTHIN GAME 2: MEMORY -->
+<div class="box" style="display:block">
+<h2>🧠 কঠিন গেম 2: মেমোরি গেম</h2>
+<p>এই Sequence টা মনে রাখো!</p>
+<p id="memoryShow" style="font-size:30px">▶️ দেখো</p>
+<button onclick="showMemory()">Sequence দেখো</button><br>
+<input id="memoryInput" placeholder="যেমন: 3 1 5">
+<button onclick="checkMemory()">মিলাও</button>
+<p id="memoryMsg"></p>
+</div>
+
+<!-- KOTHIN GAME 3: 1-100 GUESS -->
+<div class="box" style="display:block">
+<h2>🔢 কঠিন গেম 3: 1-100 Guess</h2>
+<p>১ থেকে ১০০ এর ভিতরে! খালি 3 বার চেষ্টা করতে পারবা!</p>
+<p>চেষ্টা বাকি: <span id="tryLeft">3</span></p>
+<input id="guessNum" type="number" placeholder="1-100">
+<button onclick="guessGame()">Guess করো!</button>
+<p id="guessMsg"></p>
+</div>
+
+<div class="box" style="display:block">
+<h2>🎁 কোড দিয়া পয়েন্ট নাও!</h2>
+<input id="codeInput" placeholder="কোড বসাও">
+<button onclick="redeemCode()">পয়েন্ট নাও</button>
+<p id="codeMsg"></p>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAqpQParVNyYTHmJvGfmW-Nplot0r0h5rI",
+  authDomain: "jahid-marketing-3d7d6.firebaseapp.com",
+  projectId: "jahid-marketing-3d7d6",
+  storageBucket: "jahid-marketing-3d7d6.firebasestorage.app",
+  messagingSenderId: "248671182048",
+  appId: "1:248671182048:web:777a26a8d77a7053538485",
+  measurementId: "G-RLTXKR4868"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let coin=0, diamond=0, level=1, win=0, currentUser=null;
+let codes = {"COIN-100-01":{coin:100,diamond:0},"COIN-100-02":{coin:100,diamond:0},"DIA-50-01":{coin:0,diamond:50},"JAHID-VIP-99":{coin:500,diamond:100}};
+
+function show(){ document.getElementById("coin").innerText=coin; document.getElementById("diamond").innerText=diamond; document.getElementById("level").innerText=level; }
+async function save(){ if(!currentUser) return; await setDoc(doc(db,"users",currentUser.uid),{coin,diamond,level,win},{merge:true}); }
+
+window.register = async ()=>{ let e=document.getElementById("email").value,p=document.getElementById("pass").value; try{ await createUserWithEmailAndPassword(auth,e,p); coin=50; await save(); document.getElementById("authMsg").innerText="হইছে! 50 Coin ফ্রি!"; }catch(err){ document.getElementById("authMsg").innerText=err.message; } };
+window.login = async ()=>{ let e=document.getElementById("email").value,p=document.getElementById("pass").value; try{ await signInWithEmailAndPassword(auth,e,p); }catch(err){ document.getElementById("authMsg").innerText=err.message; } };
+window.logout = async ()=>{ await signOut(auth); };
+
+onAuthStateChanged(auth, async (user)=>{
+  if(user){
+    currentUser=user;
+    document.getElementById("loginScreen").style.display="none";
+    document.getElementById("mainSite").style.display="block";
+    document.getElementById("userInfo").innerText="Login: "+user.email;
+    let s=await getDoc(doc(db,"users",user.uid));
+    if(s.exists()){ let d=s.data(); coin=d.coin||0; diamond=d.diamond||0; level=d.level||1; win=d.win||0; }
+    show(); newMath(); newGuess();
+  } else {
+    currentUser=null;
+    document.getElementById("loginScreen").style.display="block";
+    document.getElementById("mainSite").style.display="none";
+  }
+});
+
+// --- KOTHIN GAME 1: MATH ---
+let mathAnsReal=0;
+window.newMath = ()=>{
+  let a=Math.floor(Math.random()*30)+15;
+  let b=Math.floor(Math.random()*12)+5;
+  mathAnsReal=a*b;
+  document.getElementById("mathQ").innerText=a+" x "+b+" = ?";
+  document.getElementById("mathMsg").innerText="";
+};
+window.checkMath = async ()=>{
+  let v=parseInt(document.getElementById("mathAns").value);
+  if(v===mathAnsReal){ coin+=30; win++; document.getElementById("mathMsg").innerText="সঠিক! +30 Coin!"; if(win>=3){ level++; diamond+=2; win=0; document.getElementById("mathMsg").innerText="Level Up! +2 Diamond!"; } show(); await save(); newMath(); }
+  else document.getElementById("mathMsg").innerText="ভুল! আবার চেষ্টা করো!";
+};
+
+// --- KOTHIN GAME 2: MEMORY ---
+let memSeq="";
+window.showMemory = ()=>{
+  memSeq=""; for(let i=0;i<5;i++) memSeq+=Math.floor(Math.random()*9)+1+" ";
+  memSeq=memSeq.trim();
+  document.getElementById("memoryShow").innerText=memSeq;
+  setTimeout(()=>{ document.getElementById("memoryShow").innerText="❓❓❓❓❓ - এখন লিখো!"; },3000);
+};
+window.checkMemory = async ()=>{
+  let v=document.getElementById("memoryInput").value.trim();
+  if(v===memSeq){ coin+=40; document.getElementById("memoryMsg").innerText="বাহ! মনে রাখছো! +40 Coin!"; show(); await save(); }
+  else document.getElementById("memoryMsg").innerText="ভুল! ছিলো: "+memSeq;
+};
+
+// --- KOTHIN GAME 3: 1-100 GUESS ---
+let secret=0, tries=3;
+function newGuess(){ secret=Math.floor(Math.random()*100)+1; tries=3; document.getElementById("tryLeft").innerText=tries; }
+window.guessGame = async ()=>{
+  let g=parseInt(document.getElementById("guessNum").value);
+  tries--; document.getElementById("tryLeft").innerText=tries;
+  if(g===secret){ coin+=50; document.getElementById("guessMsg").innerText="জিতছো! +50 Coin!"; show(); await save(); newGuess(); }
+  else if(tries<=0){ document.getElementById("guessMsg").innerText="হারছো! সংখ্যা ছিলো "+secret; newGuess(); }
+  else if(g<secret) document.getElementById("guessMsg").innerText="আরও বড় সংখ্যা!";
+  else document.getElementById("guessMsg").innerText="আরও ছোট সংখ্যা!";
+};
+
+window.redeemCode = async ()=>{
+  let c=document.getElementById("codeInput").value.trim().toUpperCase();
+  if(codes[c]){ coin+=codes[c].coin; diamond+=codes[c].diamond; show(); await save(); document.getElementById("codeMsg").innerText="হইছে! +"+codes[c].coin+" Coin!"; }
+  else document.getElementById("codeMsg").innerText="ভুল কোড!";
+};
+show();
+</script>
+</body>
+</html>
