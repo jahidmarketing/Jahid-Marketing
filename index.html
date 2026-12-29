@@ -3,83 +3,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jahid Marketing</title>
-  <meta name="google-site-verification" content="CnNDA4qF8hj_ROqhJhhmw5Poapizp7x0f_i4cplV3QE" />
+<title>Jahid Marketing - Game + Business + Quiz</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f172a;color:white;text-align:center}
-header{padding:50px 20px;background:linear-gradient(135deg,#2563eb,#7c3aed)}
-header h1{font-size:42px}
-header p{font-size:18px;margin-top:10px;opacity:.9}
-.btn{display:inline-block;margin-top:20px;background:#25D366;color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px}
-.services{padding:30px 15px;display:grid;grid-template-columns:1fr 1fr;gap:15px;max-width:600px;margin:0 auto}
-.card{background:#1e293b;padding:25px 10px;border-radius:15px}
-.card span{font-size:35px}
-.card h3{margin:10px 0 5px;font-size:18px}
-.card p{font-size:13px;opacity:.8}
-.about{padding:20px;background:#1e293b;margin:20px;border-radius:15px}
-.about h2{margin-bottom:10px}
-footer{padding:20px;opacity:.7;font-size:14px}
-.call{background:#2563eb}
+body{background:#070d1a;color:#fff;padding:15px}
+header{display:flex;justify-content:space-between;align-items:center;max-width:800px;margin:0 auto;flex-wrap:wrap;gap:8px}
+.logo{font-size:24px;font-weight:900}.logo b{color:#22c55e}
+.topBox{display:flex;gap:8px;flex-wrap:wrap}
+.pointBox{background:#22c55e;padding:8px 15px;border-radius:20px;font-weight:700}
+.diaBox{background:#a855f7;padding:8px 15px;border-radius:20px;font-weight:700}
+.levelBox{background:#f59e0b;padding:8px 15px;border-radius:20px;font-weight:700;color:#000}
+.box{background:#0f172a;padding:20px;border-radius:20px;max-width:800px;margin:15px auto;border:1px solid #1e293b}
+h2{color:#22c55e;margin-bottom:10px}
+button{background:#22c55e;color:#fff;border:none;padding:11px 18px;border-radius:30px;font-weight:700;cursor:pointer;margin:5px}
+button.purple{background:#a855f7}
+button.gray{background:#334155}
+input{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:none;background:#1e293b;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:10px auto}
+.cell{background:#1e293b;height:70px;font-size:30px;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer}
+.shop{display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:12px;border-radius:12px;margin:8px 0}
+.priceBox{background:#1e293b;padding:12px;border-radius:12px;margin:8px 0}
+.bar{background:#1e293b;height:12px;border-radius:20px;overflow:hidden;margin:8px 0}
+.barFill{background:linear-gradient(90deg,#22c55e,#a855f7);height:100%;width:0%;transition:0.5s}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🚀 Jahid Marketing</h1>
-  <img src="IMG-20261021-WA0004.jpg" style="width:150px;border-radius:50%;">
-<p>Facebook Marketing | Freelancing | Design & Editing</p>
-<p>আপনার ব্যবসাকে অনলাইনে বড় করুন</p>
-<a class="btn" href="https://wa.me/8801909674600">📲 WhatsApp - 01909674600</a>
+<div class="logo">Jahid <b>Marketing</b></div>
+<div class="topBox">
+<div class="pointBox">🪙 <span id="points">0</span></div>
+<div class="diaBox">💎 <span id="diamonds">0</span></div>
+<div class="levelBox">🏆 Level <span id="level">1</span></div>
+</div>
 </header>
 
-<h2 style="margin-top:25px">✨ আমাদের সার্ভিস ✨</h2>
-
-<div class="services">
-  <div class="card"><span>📘</span><h3>Facebook Marketing</h3><p>Page Boost, Ads, Followers</p></div>
-  <div class="card"><span>💻</span><h3>Freelancing</h3><p>Online কাজ ও সাপোর্ট</p></div>
-  <div class="card"><span>📸</span><h3>Photo Editing</h3><p>HD Photo Retouch</p></div>
-  <div class="card"><span>🎬</span><h3>Video Editing</h3><p>Reels / TikTok / YouTube</p></div>
-  <div class="card"><span>🎨</span><h3>Graphics Design</h3><p>Logo, Banner, Poster</p></div>
-  <div class="card"><span>📲</span><h3>WhatsApp Order</h3><p>সরাসরি মেসেজ করুন</p></div>
+<div class="box" id="loginBox">
+<h2>Login / Register</h2>
+<input id="name" placeholder="তোমার নাম">
+<input id="pass" type="password" placeholder="পাসওয়ার্ড">
+<button onclick="login()">Login / Register</button>
+<p style="color:#94a3b8;font-size:13px;margin-top:8px">Register করলেই 50 কয়েন ফ্রি! Login এ 0 কয়েন!</p>
 </div>
 
-<div class="about">
-<h2>কেন Jahid Marketing?</h2>
-<p>✅ কম দামে ভালো কাজ<br>✅ দ্রুত ডেলিভারি<br>✅ ১০০% বিশ্বস্ত সার্ভিস</p>
-<br>
-<a class="btn call" href="https://wa.me/8801909674600">এখনই অর্ডার করুন</a>
+<div class="box">
+<h2>🏆 লেভেল সিস্টেম - 30 লেভেল!</h2>
+<p>তুমি এখন <b>Level <span id="level2">1</span></b> এ আছো! এই লেভেল পার করতে <b><span id="needWin">3</span> বার</b> জিততে হইবো!</p>
+<p>জিতছো: <span id="winCount">0</span> / <span id="needWin2">3</span> বার</p>
+<div class="bar"><div class="barFill" id="levelBar"></div></div>
+<p id="levelMsg" style="color:#f59e0b">Level 1 পার করলেই পাইবা 2 ডায়মন্ড! 💎</p>
+<p style="color:#94a3b8;font-size:13px">Level 1 = 3 বার জিতো = 2💎, Level 2 = 4 বার জিতো = 3💎 ... Level 30 = 32 বার জিতো = 31💎</p>
 </div>
 
-<footer>
-Jahid Marketing © 2026<br>
-WhatsApp: 01909674600<br>
-Madarganj, Pirganj, Rangpur
-</footer>
-
-</body>
-</html>  
-<!-- ORDER FORM -->
-<div style="background:#fff;padding:20px;border-radius:15px;margin:20px;text-align:left">
-<h2 style="text-align:center">📝 অর্ডার করুন</h2>
-<input id="oname" placeholder="আপনার নাম" style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc">
-<select id="oservice" style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc">
-<option>Facebook Marketing</option>
-<option>Photo Editing</option>
-<option>Video Editing</option>
-<option>Freelancing Help</option>
-</select>
-<input id="obudget" placeholder="আপনার বাজেট (যেমন 1000 টাকা)" style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc">
-<textarea id="omsg" placeholder="কি কাজ করাতে চান? লিখুন..." style="width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc"></textarea>
-<button onclick="sendOrder()" style="width:100%;padding:14px;background:#25D366;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:bold">WhatsApp এ অর্ডার পাঠান</button>
+<div class="box">
+<h2>🎮 গেম জোন - কাটাকুটি খেলো, কয়েন + লেভেল জিতো!</h2>
+<p id="gameMsg">তুমি X, কম্পিউটার O - জিতলেই 10 কয়েন!</p>
+<div class="grid" id="board"></div>
+<button onclick="resetGame()">আবার খেলো</button>
 </div>
+
+<div class="box">
+<h2>🧠 কুইজ জোন - উত্তর দাও, কয়েন নাও!</h2>
+<p>বাংলাদেশের রাজধানী কোনটা?</p>
+<button onclick="quizAns('ঢাকা')">ঢাকা</button>
+<button onclick="quizAns('চট্টগ্রাম')">চট্টগ্রাম</button>
+<button onclick="quizAns('খুলনা')">খুলনা</button>
+<p id="quizMsg"></p>
+</div>
+
+<div class="box">
+<h2>💼 বিজনেস জোন</h2>
+<p>📣 ফেসবুক পেজ সেটআপ - 500 টাকা<br>🖼️ ফটো এডিটিং - 100 টাকা<br>🎬 ভিডিও এডিটিং - 300 টাকা</p>
+<a href="https://wa.me/8801909674600"><button>WhatsApp এ অর্ডার করো →</button></a>
+</div>
+
+<div class="box">
+<h2>🛒 কয়েনের দোকান</h2>
+<div class="shop"><span>🪙 100 কয়েন = 100 ফলোয়ার</span><button onclick="buyCoin(100,'100 ফলোয়ার')">কিনো</button></div>
+<div class="shop"><span>🪙 200 কয়েন = 1টা ফটো এডিটিং</span><button onclick="buyCoin(200,'ফটো এডিটিং')">কিনো</button></div>
+<div class="shop"><span>🪙 500 কয়েন = 1টা ভিডিও এডিটিং</span><button onclick="buyCoin(500,'ভিডিও এডিটিং')">কিনো</button></div>
+</div>
+
+<div class="box">
+<h2>💎 ডায়মন্ডের দোকান - বড় জিনিস!</h2>
+<div class="shop"><span>💎 50 ডায়মন্ড = 500 ফলোয়ার</span><button class="purple" onclick="buyDia(50,'500 ফলোয়ার')">কিনো</button></div>
+<div class="shop"><span>💎 100 ডায়মন্ড = 1200 ফলোয়ার</span><button class="purple" onclick="buyDia(100,'1200 ফলোয়ার')">কিনো</button></div>
+<div class="shop"><span>💎 200 ডায়মন্ড = 1টা প্রো ভিডিও এডিটিং</span><button class="purple" onclick="buyDia(200,'প্রো ভিডিও এডিটিং')">কিনো</button></div>
+</div>
+
+<div class="box">
+<h2>🪙 কয়েন কিনো - বিকাশে!</h2>
+<div class="priceBox">50 টাকা = 100 কয়েন</div>
+<div class="priceBox">100 টাকা = 250 কয়েন</div>
+<div class="priceBox">150 টাকা = 350 কয়েন</div>
+<div class="priceBox">200 টাকা = 500 কয়েন</div>
+<h2 style="margin-top:15px">💎 ডায়মন্ড কিনো - বিকাশে!</h2>
+<div class="priceBox">50 টাকা = 50 ডায়মন্ড</div>
+<div class="priceBox">100 টাকা = 100 ডায়মন্ড</div>
+<div class="priceBox">150 টাকা = 151 ডায়মন্ড</div>
+<div class="priceBox">200 টাকা = 210 ডায়মন্ড</div>
+<div class="priceBox">250 টাকা = 260 ডায়মন্ড</div>
+<div class="priceBox">300 টাকা = 320 ডায়মন্ড</div>
+<p style="color:#94a3b8;font-size:13px;margin-top:10px">বিকাশ / নগদ: 01346310734<br>টাকা পাঠাইয়া WhatsApp (01909674600) এ স্ক্রিনশট দাও! আমি কোড দিবো!</p>
+<a href="https://wa.me/8801909674600"><button class="gray">WhatsApp করো →</button></a>
+</div>
+
+<div class="box">
+<h2>🎁 কোড দিয়া কয়েন / ডায়মন্ড নাও!</h2>
+<input id="codeInput" placeholder="কোডটা এখানে বসাও">
+<button onclick="redeemCode()">পয়েন্ট নাও</button>
+<p id="codeMsg"></p>
+</div>
+
+<p style="text-align:center;color:#888;font-size:13px">© 2026 Jahid Marketing - Jahid Hasan</p>
+
 <script>
-function sendOrder(){
-var n=document.getElementById('oname').value;
-var s=document.getElementById('oservice').value;
-var b=document.getElementById('obudget').value;
-var m=document.getElementById('omsg').value;
-var txt="নতুন অর্ডার%0Aনাম: "+n+"%0Aসার্ভিস: "+s+"%0Aবাজেট: "+b+"%0Aকাজ: "+m;
-window.open("https://wa.me/8801909674600?text="+txt,"_blank");
+let pts = parseInt(localStorage.getItem("jahid_pts") || "0");
+let dias = parseInt(localStorage.getItem("jahid_dia") || "0");
+let level = parseInt(localStorage.getItem("jahid_level") || "1");
+let winCount = parseInt(localStorage.getItem("jahid_wins") || "0");
+function needWinsForLevel(l){ return l + 2; }
+function update(){
+  document.getElementById("points").innerText = pts;
+  document.getElementById("diamonds").innerText = dias;
+  document.getElementById("level").innerText = level;
+  document.getElementById("level2").innerText = level;
+  let need = needWinsForLevel(level);
+  document.getElementById("needWin").innerText = need;
+  document.getElementById("needWin2").innerText = need;
+  document.getElementById("winCount").innerText = winCount;
+  document.getElementById("levelBar").style.width = (winCount/need*100)+"%";
+  document.getElementById("levelMsg").innerText = "Level "+level+" পার করলেই পাইবা "+(level+1)+" ডায়মন্ড! 💎";
+}
+update();
+function login(){
+  let n = document.getElementById("name").value;
+  let p = document.getElementById("pass").value;
+  if(!n || !p){ alert("নাম আর পাসওয়ার্ড দাও ভাই!"); return; }
+  let saved = localStorage.getItem("u_"+n);
+  if(!saved){ localStorage.setItem("u_"+n, p); pts+=50; alert("Register হয়ে গেছে! 50 কয়েন ফ্রি পাইছো!"); }
+  else if(saved!=p){ alert("পাসওয়ার্ড ভুল!"); return; }
+  else{ alert("Welcome back "+n+"! Login এ কোনো কয়েন নাই!"); }
+  save(); document.getElementById("loginBox").innerHTML = "<h2>Welcome "+n+" ভাই! 🔥</h2>";
+}
+let board = ["","","","","","","","",""], gameOver=false;
+function drawBoard(){ let b=document.getElementById("board"); b.innerHTML=""; board.forEach((v,i)=>{ let d=document.createElement("div"); d.className="cell"; d.innerText=v; d.onclick=()=>play(i); b.appendChild(d); }); }
+function play(i){
+  if(board[i]!="" || gameOver) return;
+  board[i]="X"; drawBoard();
+  if(check("X")){
+    pts+=10; winCount++;
+    let need = needWinsForLevel(level);
+    if(winCount>=need){
+      let reward = level+1;
+      dias+=reward;
+      alert("🎉 Level "+level+" পার হইছে! +"+reward+" ডায়মন্ড পাইছো! এখন Level "+(level+1)+"!");
+      level++; winCount=0;
+      if(level>30){ alert("তুমি সব 30 লেভেল পার কইরা ফেলছো! তুমি তো প্রো ভাই! 🔥"); level=30; }
+    } else {
+      document.getElementById("gameMsg").innerText="তুমি জিতছো! +10 কয়েন! আর "+(need-winCount)+" বার জিতলেই Level পার!";
+    }
+    save(); gameOver=true; return;
+  }
+  let empty = board.map((v,i)=>v==""?i:-1).filter(v=>v!=-1);
+  if(empty.length==0){ document.getElementById("gameMsg").innerText="ড্র হইছে!"; gameOver=true; return; }
+  let r = empty[Math.floor(Math.random()*empty.length)]; board[r]="O"; drawBoard();
+  if(check("O")){ document.getElementById("gameMsg").innerText="কম্পিউটার জিতছে! আবার চেষ্টা করো!"; gameOver=true; }
+}
+function check(p){ let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]; return w.some(c=>c.every(i=>board[i]==p)); }
+function resetGame(){ board=["","","","","","","","",""]; gameOver=false; document.getElementById("gameMsg").innerText="তুমি X, কম্পিউটার O - জিতলেই 10 কয়েন!"; drawBoard(); }
+drawBoard();
+function quizAns(ans){
+  if(ans=="ঢাকা"){ pts+=5; document.getElementById("quizMsg").innerText="সঠিক! +5 কয়েন!"; }
+  else{ document.getElementById("quizMsg").innerText="ভুল হইছে! সঠিক উত্তর ঢাকা!"; }
+  save();
+}
+function buyCoin(cost, item){
+  if(pts>=cost){ pts-=cost; save(); alert(item+" কেনা হয়ে গেছে! WhatsApp এ মেসেজ দাও!"); }
+  else{ alert("কয়েন কম আছে ভাই! আরো গেম খেলো!"); }
+}
+function buyDia(cost, item){
+  if(dias>=cost){ dias-=cost; save(); alert(item+" কেনা হয়ে গেছে! WhatsApp এ মেসেজ দাও!"); }
+  else{ alert("ডায়মন্ড কম আছে ভাই! ডায়মন্ড কিনো!"); }
+}
+function save(){ localStorage.setItem("jahid_pts", pts); localStorage.setItem("jahid_dia", dias); localStorage.setItem("jahid_level", level); localStorage.setItem("jahid_wins", winCount); update(); }
+let codes = {
+  "COIN-100-01": {type:"coin", val:100}, "COIN-100-02": {type:"coin", val:100}, "COIN-100-03": {type:"coin", val:100}, "COIN-100-04": {type:"coin", val:100}, "COIN-100-05": {type:"coin", val:100}, "COIN-100-06": {type:"coin", val:100}, "COIN-100-07": {type:"coin", val:100},
+  "COIN-250-01": {type:"coin", val:250}, "COIN-250-02": {type:"coin", val:250}, "COIN-250-03": {type:"coin", val:250}, "COIN-250-04": {type:"coin", val:250}, "COIN-250-05": {type:"coin", val:250}, "COIN-250-06": {type:"coin", val:250},
+  "COIN-350-01": {type:"coin", val:350}, "COIN-350-02": {type:"coin", val:350}, "COIN-350-03": {type:"coin", val:350}, "COIN-350-04": {type:"coin", val:350}, "COIN-350-05": {type:"coin", val:350}, "COIN-350-06": {type:"coin", val:350},
+  "COIN-500-01": {type:"coin", val:500}, "COIN-500-02": {type:"coin", val:500}, "COIN-500-03": {type:"coin", val:500}, "COIN-500-04": {type:"coin", val:500}, "COIN-500-05": {type:"coin", val:500}, "COIN-500-06": {type:"coin", val:500},
+  "DIA-50-01": {type:"dia", val:50}, "DIA-50-02": {type:"dia", val:50}, "DIA-50-03": {type:"dia", val:50}, "DIA-50-04": {type:"dia", val:50}, "DIA-50-05": {type:"dia", val:50},
+  "DIA-100-01": {type:"dia", val:100}, "DIA-100-02": {type:"dia", val:100}, "DIA-100-03": {type:"dia", val:100}, "DIA-100-04": {type:"dia", val:100},
+  "DIA-151-01": {type:"dia", val:151}, "DIA-151-02": {type:"dia", val:151}, "DIA-151-03": {type:"dia", val:151}, "DIA-151-04": {type:"dia", val:151},
+  "DIA-210-01": {type:"dia", val:210}, "DIA-210-02": {type:"dia", val:210}, "DIA-210-03": {type:"dia", val:210}, "DIA-210-04": {type:"dia", val:210},
+  "DIA-260-01": {type:"dia", val:260}, "DIA-260-02": {type:"dia", val:260}, "DIA-260-03": {type:"dia", val:260}, "DIA-260-04": {type:"dia", val:260},
+  "DIA-320-01": {type:"dia", val:320}, "DIA-320-02": {type:"dia", val:320}, "DIA-320-03": {type:"dia", val:320}, "DIA-320-04": {type:"dia", val:320}
+};
+function redeemCode(){
+  let c = document.getElementById("codeInput").value.trim().toUpperCase();
+  let used = JSON.parse(localStorage.getItem("usedCodes") || "[]");
+  if(used.includes(c)){ document.getElementById("codeMsg").innerText = "এই কোড আগেই ব্যবহার হয়ে গেছে ভাই!"; return; }
+  if(codes[c]){
+    if(codes[c].type=="coin"){ pts += codes[c].val; document.getElementById("codeMsg").innerText = "হইছে! +" + codes[c].val + " কয়েন পাইছো!"; }
+    else{ dias += codes[c].val; document.getElementById("codeMsg").innerText = "হইছে! +" + codes[c].val + " ডায়মন্ড পাইছো! 💎"; }
+    used.push(c); localStorage.setItem("usedCodes", JSON.stringify(used)); save();
+  } else { document.getElementById("codeMsg").innerText = "ভুল কোড ভাই! ঠিক কোড দাও!"; }
 }
 </script>
+</body>
+</html>
