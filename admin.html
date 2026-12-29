@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADMIN - JAHID GAME</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#111;color:#fff;padding:15px;text-align:center}
+.box{background:#222;padding:15px;border-radius:15px;margin:12px auto;max-width:480px;text-align:left}
+button{background:#ffcc00;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;margin:3px;cursor:pointer}
+input{width:90%;padding:11px;border-radius:8px;border:0;margin:6px 0;font-size:15px}
+.user{border-bottom:1px solid #444;padding:10px 0}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<h1 style="color:#ffcc00">👑 ADMIN PANEL</h1>
+
+<div class="box" id="loginBox">
+<h2>🔐 Admin Login</h2>
+<input id="adminPass" type="password" placeholder="Admin Password দাও">
+<br><button onclick="checkAdmin()">ঢুকো</button>
+<p id="loginMsg"></p>
+<p><small>Password: JAHID123 - পরে বদলাইয়া নিও!</small></p>
+</div>
+
+<div class="box" id="adminBox" style="display:none">
+<h2>📊 সব User</h2>
+<button onclick="loadUsers()">🔄 Refresh করো</button>
+<p id="total"></p>
+<div id="userList">লোড হইতেছে...</div>
+
+<h2>🎁 নতুন কোড বানাও</h2>
+<p><small>নতুন কোড বানাইলে খাতায় লিখে রাখো! এইখানে বানানো কোড GitHub এর index.html এও বসাইতে হইবো!</small></p>
+<input id="newCode" placeholder="যেমন: COIN-100-04">
+<input id="newCoin" type="number" placeholder="কত Coin? যেমন: 100">
+<input id="newDia" type="number" placeholder="কত Diamond? যেমন: 0">
+<button onclick="makeCode()">কোড বানাও</button>
+<p id="codeMsg"></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "PASTE_APIKEY_EKHANE",
+  authDomain: "jahid-marketing-3d7d6.firebaseapp.com",
+  projectId: "jahid-marketing-3d7d6",
+  storageBucket: "jahid-marketing-3d7d6.appspot.com",
+  messagingSenderId: "248671182048",
+  appId: "1:248671182048:web:777a26a8d77a7053538485",
+  measurementId: "G-RLTXKR4868"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.checkAdmin = ()=>{
+  let p=document.getElementById("adminPass").value;
+  if(p==="JAHID123"){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("adminBox").style.display="block";
+    loadUsers();
+  } else { document.getElementById("loginMsg").innerText="ভুল Password ভাই!"; }
+};
+
+window.loadUsers = async ()=>{
+  let list=document.getElementById("userList");
+  list.innerHTML="লোড হইতেছে...";
+  let snap=await getDocs(collection(db,"users"));
+  let html=""; let count=0;
+  snap.forEach(d=>{
+    count++;
+    let u=d.data();
+    html+=`<div class="user"><b>ID:</b> ${d.id.slice(0,8)}...<br>🪙 Coin: <b>${u.coin||0}</b> | 💎 Dia: <b>${u.diamond||0}</b> | 🏆 Level: ${u.level||1}<br>
+    <input id="c-${d.id}" type="number" placeholder="+ Coin দাও" style="width:120px">
+    <button onclick="addCoin('${d.id}')">+ Coin দাও</button><br>
+    <input id="d-${d.id}" type="number" placeholder="+ Diamond দাও" style="width:120px">
+    <button onclick="addDia('${d.id}')">+ Diamond দাও</button></div>`;
+  });
+  if(count===0) html="এখনো কেউ Register করে নাই ভাই!";
+  document.getElementById("total").innerText="মোট User: "+count;
+  list.innerHTML=html;
+};
+
+window.addCoin = async (id)=>{
+  let v=parseInt(document.getElementById("c-"+id).value||0);
+  let ref=doc(db,"users",id); let s=await getDoc(ref); let cur=s.data().coin||0;
+  await updateDoc(ref,{coin:cur+v}); alert("হইছে! +"+v+" Coin দেওয়া হইছে!"); loadUsers();
+};
+window.addDia = async (id)=>{
+  let v=parseInt(document.getElementById("d-"+id).value||0);
+  let ref=doc(db,"users",id); let s=await getDoc(ref); let cur=s.data().diamond||0;
+  await updateDoc(ref,{diamond:cur+v}); alert("হইছে! +"+v+" Diamond দেওয়া হইছে!"); loadUsers();
+};
+window.makeCode = ()=>{
+  let c=document.getElementById("newCode").value.trim().toUpperCase();
+  let co=document.getElementById("newCoin").value||0;
+  let di=document.getElementById("newDia").value||0;
+  if(!c){ document.getElementById("codeMsg").innerText="কোড লেখো!"; return; }
+  document.getElementById("codeMsg").innerText="✅ কোড রেডি: "+c+" = "+co+" Coin, "+di+" Diamond | এইটা খাতায় লেখো আর index.html এ বসাও!";
+};
+</script>
+</body>
+</html>
