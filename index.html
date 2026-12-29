@@ -3,234 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jahid Marketing - Game + Business + Quiz</title>
+<title>JAHID GAME - Coin & Diamond</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#070d1a;color:#fff;padding:15px}
-header{display:flex;justify-content:space-between;align-items:center;max-width:800px;margin:0 auto;flex-wrap:wrap;gap:8px}
-.logo{font-size:24px;font-weight:900}.logo b{color:#22c55e}
-.topBox{display:flex;gap:8px;flex-wrap:wrap}
-.pointBox{background:#22c55e;padding:8px 15px;border-radius:20px;font-weight:700}
-.diaBox{background:#a855f7;padding:8px 15px;border-radius:20px;font-weight:700}
-.levelBox{background:#f59e0b;padding:8px 15px;border-radius:20px;font-weight:700;color:#000}
-.box{background:#0f172a;padding:20px;border-radius:20px;max-width:800px;margin:15px auto;border:1px solid #1e293b}
-h2{color:#22c55e;margin-bottom:10px}
-button{background:#22c55e;color:#fff;border:none;padding:11px 18px;border-radius:30px;font-weight:700;cursor:pointer;margin:5px}
-button.purple{background:#a855f7}
-button.gray{background:#334155}
-input{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:none;background:#1e293b;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:10px auto}
-.cell{background:#1e293b;height:70px;font-size:30px;display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer}
-.shop{display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:12px;border-radius:12px;margin:8px 0}
-.priceBox{background:#1e293b;padding:12px;border-radius:12px;margin:8px 0}
-.bar{background:#1e293b;height:12px;border-radius:20px;overflow:hidden;margin:8px 0}
-.barFill{background:linear-gradient(90deg,#22c55e,#a855f7);height:100%;width:0%;transition:0.5s}
-/* LOGIN GATE - সাইট লক */
-#loginGate{position:fixed;top:0;left:0;width:100%;height:100%;background:#070d1a;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-.gateBox{background:#0f172a;padding:30px;border-radius:20px;max-width:400px;width:100%;text-align:center;border:2px solid #22c55e}
-.gateBox h1{font-size:28px;margin-bottom:5px}.gateBox h1 b{color:#22c55e}
-.gateBox p{color:#94a3b8;font-size:14px;margin-bottom:15px}
-#mainSite{display:none}
+*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#0f0f1a;color:#fff;text-align:center;padding:15px}
+.box{background:#1e1e35;padding:15px;border-radius:15px;margin:12px auto;max-width:420px}
+button{background:#ffcc00;border:0;padding:12px 18px;border-radius:10px;font-weight:bold;font-size:16px;margin:5px;cursor:pointer}
+input{width:90%;padding:12px;border-radius:10px;border:0;margin:8px 0;font-size:16px;text-align:center}
+h1{color:#ffcc00} .big{font-size:22px}
+#gameBox{font-size:60px;margin:10px}
 </style>
 </head>
 <body>
-
-<!-- LOGIN GATE - আগে এটা আসবো -->
-<div id="loginGate">
-<div class="gateBox">
-<h1>Jahid <b>Marketing</b></h1>
-<p>সাইটে ঢুকতে আগে Login / Register করো ভাই!</p>
-<input id="gateName" placeholder="তোমার নাম">
-<input id="gatePass" type="password" placeholder="পাসওয়ার্ড">
-<button style="width:100%;padding:14px;font-size:16px" onclick="gateLogin()">Login / Register →</button>
-<p style="margin-top:12px;color:#22c55e;font-weight:700">Register করলেই 50 কয়েন ফ্রি! 🪙</p>
-<p style="font-size:12px">Login না করলে সাইটে ঢুকতে পারবা না!</p>
-</div>
-</div>
-
-<!-- MAIN SITE - Login এর পর দেখবো -->
-<div id="mainSite">
-<header>
-<div class="logo">Jahid <b>Marketing</b></div>
-<div class="topBox">
-<div class="pointBox">🪙 <span id="points">0</span></div>
-<div class="diaBox">💎 <span id="diamonds">0</span></div>
-<div class="levelBox">🏆 Level <span id="level">1</span></div>
-</div>
-</header>
+<h1>🪙 JAHID GAME 💎</h1>
+<p>খেলো, জিতো, পয়েন্ট নাও!</p>
 
 <div class="box">
-<h2>Welcome <span id="userName">ভাই</span>! 🔥</h2>
-<p>তুমি এখন সাইটের ভিতরে! গেম খেলো, কয়েন জিতো!</p>
-<button class="gray" onclick="logout()">Logout</button>
+<h2>🔐 Login / Register</h2>
+<input id="email" placeholder="তোমার Gmail দাও">
+<input id="pass" type="password" placeholder="Password দাও">
+<br>
+<button onclick="register()">Register - 50 Coin Free!</button>
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+<p id="authMsg"></p>
 </div>
 
 <div class="box">
-<h2>🏆 লেভেল সিস্টেম - 30 লেভেল!</h2>
-<p>তুমি এখন <b>Level <span id="level2">1</span></b> এ আছো! এই লেভেল পার করতে <b><span id="needWin">3</span> বার</b> জিততে হইবো!</p>
-<p>জিতছো: <span id="winCount">0</span> / <span id="needWin2">3</span> বার</p>
-<div class="bar"><div class="barFill" id="levelBar"></div></div>
-<p id="levelMsg" style="color:#f59e0b">Level 1 পার করলেই পাইবা 2 ডায়মন্ড! 💎</p>
+<h2>💰 তোমার ব্যালেন্স</h2>
+<p class="big">🪙 Coin: <span id="coin">0</span> | 💎 Diamond: <span id="diamond">0</span> | 🏆 Level: <span id="level">1</span></p>
+<p id="userInfo">Login করো নাই</p>
 </div>
 
 <div class="box">
-<h2>🎮 গেম জোন - কাটাকুটি খেলো, কয়েন + লেভেল জিতো!</h2>
-<p id="gameMsg">তুমি X, কম্পিউটার O - জিতলেই 10 কয়েন!</p>
-<div class="grid" id="board"></div>
-<button onclick="resetGame()">আবার খেলো</button>
+<h2>🎮 গেম খেলো!</h2>
+<div id="gameBox">🎲</div>
+<button onclick="playGame()">খেলো!</button>
+<p id="gameMsg">জিতলে Coin পাইবা!</p>
+<p>জয়: <span id="win">0</span> / 3</p>
 </div>
 
 <div class="box">
-<h2>🧠 কুইজ জোন - উত্তর দাও, কয়েন নাও!</h2>
-<p>বাংলাদেশের রাজধানী কোনটা?</p>
-<button onclick="quizAns('ঢাকা')">ঢাকা</button>
-<button onclick="quizAns('চট্টগ্রাম')">চট্টগ্রাম</button>
-<button onclick="quizAns('খুলনা')">খুলনা</button>
-<p id="quizMsg"></p>
-</div>
-
-<div class="box">
-<h2>💼 বিজনেস জোন</h2>
-<p>📣 ফেসবুক পেজ সেটআপ - 500 টাকা<br>🖼️ ফটো এডিটিং - 100 টাকা<br>🎬 ভিডিও এডিটিং - 300 টাকা</p>
-<a href="https://wa.me/8801909674600"><button>WhatsApp এ অর্ডার করো →</button></a>
-</div>
-
-<div class="box">
-<h2>🛒 কয়েনের দোকান</h2>
-<div class="shop"><span>🪙 100 কয়েন = 100 ফলোয়ার</span><button onclick="buyCoin(100,'100 ফলোয়ার')">কিনো</button></div>
-<div class="shop"><span>🪙 200 কয়েন = 1টা ফটো এডিটিং</span><button onclick="buyCoin(200,'ফটো এডিটিং')">কিনো</button></div>
-<div class="shop"><span>🪙 500 কয়েন = 1টা ভিডিও এডিটিং</span><button onclick="buyCoin(500,'ভিডিও এডিটিং')">কিনো</button></div>
-</div>
-
-<div class="box">
-<h2>💎 ডায়মন্ডের দোকান - বড় জিনিস!</h2>
-<div class="shop"><span>💎 50 ডায়মন্ড = 500 ফলোয়ার</span><button class="purple" onclick="buyDia(50,'500 ফলোয়ার')">কিনো</button></div>
-<div class="shop"><span>💎 100 ডায়মন্ড = 1200 ফলোয়ার</span><button class="purple" onclick="buyDia(100,'1200 ফলোয়ার')">কিনো</button></div>
-<div class="shop"><span>💎 200 ডায়মন্ড = 1টা প্রো ভিডিও এডিটিং</span><button class="purple" onclick="buyDia(200,'প্রো ভিডিও এডিটিং')">কিনো</button></div>
-</div>
-
-<div class="box">
-<h2>🪙 কয়েন কিনো - বিকাশে!</h2>
-<div class="priceBox">50 টাকা = 100 কয়েন</div>
-<div class="priceBox">100 টাকা = 250 কয়েন</div>
-<div class="priceBox">150 টাকা = 350 কয়েন</div>
-<div class="priceBox">200 টাকা = 500 কয়েন</div>
-<h2 style="margin-top:15px">💎 ডায়মন্ড কিনো - বিকাশে!</h2>
-<div class="priceBox">50 টাকা = 50 ডায়মন্ড</div>
-<div class="priceBox">100 টাকা = 100 ডায়মন্ড</div>
-<div class="priceBox">150 টাকা = 151 ডায়মন্ড</div>
-<div class="priceBox">200 টাকা = 210 ডায়মন্ড</div>
-<div class="priceBox">250 টাকা = 260 ডায়মন্ড</div>
-<div class="priceBox">300 টাকা = 320 ডায়মন্ড</div>
-<p style="color:#94a3b8;font-size:13px;margin-top:10px">বিকাশ / নগদ: 01346310734<br>টাকা পাঠাইয়া WhatsApp (01909674600) এ স্ক্রিনশট দাও! আমি কোড দিবো!</p>
-<a href="https://wa.me/8801909674600"><button class="gray">WhatsApp করো →</button></a>
-</div>
-
-<div class="box">
-<h2>🎁 কোড দিয়া কয়েন / ডায়মন্ড নাও!</h2>
+<h2>🎁 কোড দিয়া পয়েন্ট নাও!</h2>
 <input id="codeInput" placeholder="কোডটা এখানে বসাও">
 <button onclick="redeemCode()">পয়েন্ট নাও</button>
 <p id="codeMsg"></p>
 </div>
 
-<p style="text-align:center;color:#888;font-size:13px">© 2026 Jahid Marketing - Jahid Hasan</p>
+<div class="box">
+<h2>🛒 পয়েন্ট কিনো</h2>
+<p>50 টাকা = 100 Coin<br>100 টাকা = 50 Diamond</p>
+<p>বিকাশ: <b>01346310734</b><br>টাকা পাঠাইয়া WhatsApp এ স্ক্রিনশট দাও!</p>
 </div>
 
-<script>
-let pts = parseInt(localStorage.getItem("jahid_pts") || "0");
-let dias = parseInt(localStorage.getItem("jahid_dia") || "0");
-let level = parseInt(localStorage.getItem("jahid_level") || "1");
-let winCount = parseInt(localStorage.getItem("jahid_wins") || "0");
-let loggedUser = localStorage.getItem("jahid_logged");
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// সাইট খুললেই চেক - Login করা আছে কিনা?
-if(loggedUser){
-  document.getElementById("loginGate").style.display="none";
-  document.getElementById("mainSite").style.display="block";
-  document.getElementById("userName").innerText = loggedUser;
-}
-function gateLogin(){
-  let n = document.getElementById("gateName").value.trim();
-  let p = document.getElementById("gatePass").value;
-  if(!n || !p){ alert("নাম আর পাসওয়ার্ড দাও ভাই!"); return; }
-  let saved = localStorage.getItem("u_"+n);
-  if(!saved){
-    localStorage.setItem("u_"+n, p);
-    pts+=50; alert("Register হয়ে গেছে! 50 কয়েন ফ্রি পাইছো!");
-  } else if(saved!=p){ alert("পাসওয়ার্ড ভুল!"); return; }
-  else{ alert("Welcome back "+n+" ভাই!"); }
-  localStorage.setItem("jahid_logged", n);
-  localStorage.setItem("jahid_pts", pts);
-  document.getElementById("loginGate").style.display="none";
-  document.getElementById("mainSite").style.display="block";
-  document.getElementById("userName").innerText = n;
-  update();
-}
-function logout(){
-  localStorage.removeItem("jahid_logged");
-  location.reload();
-}
-function needWinsForLevel(l){ return l + 2; }
-function update(){
-  document.getElementById("points").innerText = pts;
-  document.getElementById("diamonds").innerText = dias;
-  document.getElementById("level").innerText = level;
-  document.getElementById("level2").innerText = level;
-  let need = needWinsForLevel(level);
-  document.getElementById("needWin").innerText = need;
-  document.getElementById("needWin2").innerText = need;
-  document.getElementById("winCount").innerText = winCount;
-  document.getElementById("levelBar").style.width = (winCount/need*100)+"%";
-  document.getElementById("levelMsg").innerText = "Level "+level+" পার করলেই পাইবা "+(level+1)+" ডায়মন্ড! 💎";
-}
-update();
-let board = ["","","","","","","","",""], gameOver=false;
-function drawBoard(){ let b=document.getElementById("board"); b.innerHTML=""; board.forEach((v,i)=>{ let d=document.createElement("div"); d.className="cell"; d.innerText=v; d.onclick=()=>play(i); b.appendChild(d); }); }
-function play(i){
-  if(board[i]!="" || gameOver) return;
-  board[i]="X"; drawBoard();
-  if(check("X")){
-    pts+=10; winCount++;
-    let need = needWinsForLevel(level);
-    if(winCount>=need){
-      let reward = level+1;
-      dias+=reward;
-      alert("🎉 Level "+level+" পার হইছে! +"+reward+" ডায়মন্ড পাইছো! এখন Level "+(level+1)+"!");
-      level++; winCount=0;
-      if(level>30){ alert("তুমি সব 30 লেভেল পার কইরা ফেলছো! তুমি তো প্রো ভাই! 🔥"); level=30; }
-    } else {
-      document.getElementById("gameMsg").innerText="তুমি জিতছো! +10 কয়েন! আর "+(need-winCount)+" বার জিতলেই Level পার!";
-    }
-    save(); gameOver=true; return;
-  }
-  let empty = board.map((v,i)=>v==""?i:-1).filter(v=>v!=-1);
-  if(empty.length==0){ document.getElementById("gameMsg").innerText="ড্র হইছে!"; gameOver=true; return; }
-  let r = empty[Math.floor(Math.random()*empty.length)]; board[r]="O"; drawBoard();
-  if(check("O")){ document.getElementById("gameMsg").innerText="কম্পিউটার জিতছে! আবার চেষ্টা করো!"; gameOver=true; }
-}
-function check(p){ let w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]; return w.some(c=>c.every(i=>board[i]==p)); }
-function resetGame(){ board=["","","","","","","","",""]; gameOver=false; document.getElementById("gameMsg").innerText="তুমি X, কম্পিউটার O - জিতলেই 10 কয়েন!"; drawBoard(); }
-drawBoard();
-function quizAns(ans){
-  if(ans=="ঢাকা"){ pts+=5; document.getElementById("quizMsg").innerText="সঠিক! +5 কয়েন!"; }
-  else{ document.getElementById("quizMsg").innerText="ভুল হইছে! সঠিক উত্তর ঢাকা!"; }
-  save();
-}
-function buyCoin(cost, item){
-  if(pts>=cost){ pts-=cost; save(); alert(item+" কেনা হয়ে গেছে! WhatsApp এ মেসেজ দাও!"); }
-  else{ alert("কয়েন কম আছে ভাই! আরো গেম খেলো!"); }
-}
-function buyDia(cost, item){
-  if(dias>=cost){ dias-=cost; save(); alert(item+" কেনা হয়ে গেছে! WhatsApp এ মেসেজ দাও!"); }
-  else{ alert("ডায়মন্ড কম আছে ভাই! ডায়মন্ড কিনো!"); }
-}
-function save(){ localStorage.setItem("jahid_pts", pts); localStorage.setItem("jahid_dia", dias); localStorage.setItem("jahid_level", level); localStorage.setItem("jahid_wins", winCount); update(); }
+const firebaseConfig = {
+  apiKey: "PASTE_APIKEY_EKHANE",
+  authDomain: "jahid-marketing-3d7d6.firebaseapp.com",
+  projectId: "jahid-marketing-3d7d6",
+  storageBucket: "jahid-marketing-3d7d6.appspot.com",
+  messagingSenderId: "248671182048",
+  appId: "1:248671182048:web:777a26a8d77a7053538485",
+  measurementId: "G-RLTXKR4868"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let coin=0, diamond=0, level=1, win=0, currentUser=null;
 let codes = {
-  "COIN-100-01": {type:"coin", val:100}, "COIN-100-02": {type:"coin", val:100}, "COIN-100-03": {type:"coin", val:100}, "COIN-100-04": {type:"coin", val:100}, "COIN-100-05": {type:"coin", val:100}, "COIN-100-06": {type:"coin", val:100}, "COIN-100-07": {type:"coin", val:100},
-  "COIN-250-01": {type:"coin", val:250}, "COIN-250-02": {type:"coin", val:250}, "COIN-250-03": {type:"coin", val:250}, "COIN-250-04": {type:"coin", val:250}, "COIN-250-05": {type:"coin", val:250}, "COIN-250-06": {type:"coin", val:250},
-  "COIN-350-01": {type:"coin", val:350}, "COIN-350-02": {type:"coin", val:350}, "COIN-350-03": {type:"coin", val:350}, "COIN-350-04": {type:"coin", val:350}, "COIN-350-05": {type:"coin", val:350}, "COIN-350-06": {type:"coin", val:350},
-  "COIN-500-01": {type:"coin", val:500}, "COIN-500-02": {type:"coin", val:500}, "COIN-500-03": {type:"coin", val:500}, "COIN-500-04": {type:"coin", val:500}, "COIN-500-05": {type:"coin", val:500}, "COIN-500-06": {type:"coin", val:500},
-  "DIA-50-01": {type:"dia", val:50}, "DIA-50-02": {type:"dia", val:50}, "DIA-50-03": {type:"dia", val:50}, "DIA-50-04": {type:"dia", val:50}, "DIA-50-05": {type:"dia", val:50},
-  "DIA-100-01": {type:"dia", val:100}, "DIA-100-02": {type:"dia", val:100}, "DIA-100-03": {type:"dia", val:100}, "DIA-100-04": {type:"dia", val:100},
-  "DIA-151-01": {type:"dia", val:151}, "DIA-151-02": {type:"dia", val:151}, "DIA-151-03": {type:"dia", val:151}, "DIA-151-04": {type:"dia", val:151},
-  "DIA-210-01": {type:"dia", val:210}, "DIA-210-02": {type:"dia", val:210}, "DIA-210-
+  "COIN-100-01": {coin:100, diamond:0},
+  "COIN-100-02": {coin:100, diamond:0},
+  "COIN-100-03": {coin:100, diamond:0},
+  "DIA-50-01": {coin:0, diamond:50},
+  "DIA-50-02": {coin:0, diamond:50},
+  "JAHID-VIP-99": {coin:500, diamond:100}
+};
+
+function show(){
+  document.getElementById("coin").innerText=coin;
+  document.getElementById("diamond").innerText=diamond;
+  document.getElementById("level").innerText=level;
+  document.getElementById("win").innerText=win;
+}
+async function save(){
+  if(!currentUser) return;
+  await setDoc(doc(db,"users",currentUser.uid),{coin,diamond,level,win},{merge:true});
+}
+window.register = async ()=>{
+  let e=document.getElementById("email").value, p=document.getElementById("pass").value;
+  try{ await createUserWithEmailAndPassword(auth,e,p); coin=50; await save(); document.getElementById("authMsg").innerText="হইছে! 50 Coin ফ্রি পাইছো!"; }catch(err){ document.getElementById("authMsg").innerText=err.message; }
+};
+window.login = async ()=>{
+  let e=document.getElementById("email").value, p=document.getElementById("pass").value;
+  try{ await signInWithEmailAndPassword(auth,e,p); document.getElementById("authMsg").innerText="Login হইছে!"; }catch(err){ document.getElementById("authMsg").innerText=err.message; }
+};
+window.logout = async ()=>{ await signOut(auth); coin=0; diamond=0; level=1; win=0; show(); };
+onAuthStateChanged(auth, async (user)=>{
+  if(user){ currentUser=user; document.getElementById("userInfo").innerText="Login: "+user.email;
+    let s=await getDoc(doc(db,"users",user.uid));
+    if(s.exists()){ let d=s.data(); coin=d.coin||0; diamond=d.diamond||0; level=d.level||1; win=d.win||0; }
+    show();
+  } else { currentUser=null; document.getElementById("userInfo").innerText="Login করো নাই"; }
+});
+window.playGame = async ()=>{
+  let r=Math.floor(Math.random()*6)+1;
+  let emojis=["🎲","🎯","🍀","⭐","🔥","💎"];
+  document.getElementById("gameBox").innerText=emojis[r-1];
+  if(r>=4){ coin+=10; win++; document.getElementById("gameMsg").innerText="জিতছো! +10 Coin!"; if(win>=3){ level++; diamond+=2; win=0; document.getElementById("gameMsg").innerText="Level Up! +2 Diamond পাইছো!"; } }
+  else{ document.getElementById("gameMsg").innerText="হারছো! আবার চেষ্টা করো!"; }
+  show(); await save();
+};
+window.redeemCode = async ()=>{
+  let c=document.getElementById("codeInput").value.trim().toUpperCase();
+  if(!currentUser){ document.getElementById("codeMsg").innerText="আগে Login করো ভাই!"; return; }
+  let used = JSON.parse(localStorage.getItem("usedCodes")||"[]");
+  if(used.includes(c)){ document.getElementById("codeMsg").innerText="এই কোড আগেই ব্যবহার হইছে!"; return; }
+  if(codes[c]){ coin+=codes[c].coin; diamond+=codes[c].diamond; used.push(c); localStorage.setItem("usedCodes",JSON.stringify(used)); show(); await save(); document.getElementById("codeMsg").innerText="হইছে! +"+codes[c].coin+" Coin, +"+codes[c].diamond+" Diamond!"; }
+  else{ document.getElementById("codeMsg").innerText="ভুল কোড ভাই!"; }
+};
+show();
+</script>
+</body>
+</html>
