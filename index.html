@@ -169,3 +169,38 @@ show();
 </script>
 </body>
 </html>
+<!-- 🪙 COIN BECHA KENA OPTION -->
+<div class="box" style="display:block">
+<h2>🪙 Coin বেচা-কেনা</h2>
+<p>🪙 তোমার Coin: <span id="coin2">0</span></p>
+
+<h3>🛒 Coin কিনো</h3>
+<p>50 টাকা = 100 Coin<br>100 টাকা = 250 Coin<br>200 টাকা = 600 Coin</p>
+<button onclick="buyCoin('100 Coin - 50 Taka')">100 Coin কিনো - 50৳</button>
+<button onclick="buyCoin('250 Coin - 100 Taka')">250 Coin কিনো - 100৳</button>
+<button onclick="buyCoin('600 Coin - 200 Taka')">600 Coin কিনো - 200৳</button>
+
+<h3>💸 Coin বেচো</h3>
+<p>100 Coin = 30 টাকা<br>500 Coin = 150 টাকা<br>1000 Coin = 320 টাকা</p>
+<button onclick="sellCoin('100 Coin - 30 Taka')">100 Coin বেচো - 30৳</button>
+<button onclick="sellCoin('500 Coin - 150 Taka')">500 Coin বেচো - 150৳</button>
+<button onclick="sellCoin('1000 Coin - 320 Taka')">1000 Coin বেচো - 320৳</button>
+
+<p style="font-size:13px">বিকাশ: 01346310734<br>বাটনে চাপ দিলেই WhatsApp এ মেসেজ যাইবো!</p>
+</div>
+
+<script>
+function buyCoin(pkg){
+  let msg = "ভাই, আমি Coin কিনতে চাই! " + pkg + " | আমার Gmail: " + (document.getElementById("userInfo").innerText || "");
+  window.open("https://wa.me/8801346310734?text=" + encodeURIComponent(msg), "_blank");
+}
+function sellCoin(pkg){
+  let msg = "ভাই, আমি Coin বেচতে চাই! " + pkg + " | আমার Gmail: " + (document.getElementById("userInfo").innerText || "") + " | আমার Coin: " + coin;
+  window.open("https://wa.me/8801346310734?text=" + encodeURIComponent(msg), "_blank");
+}
+// Coin 2 জায়গায় দেখানোর জন্য
+setInterval(()=>{
+  let c = document.getElementById("coin");
+  if(c) document.getElementById("coin2").innerText = c.innerText;
+}, 1000);
+</script>
